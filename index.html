@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>뽀모도로 타이머</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>🍅 뽀모도로</h1>
+      <nav class="tabs">
+        <button class="tab active" data-tab="timer">타이머</button>
+        <button class="tab" data-tab="stats">통계</button>
+        <button class="tab" data-tab="settings">설정</button>
+      </nav>
+    </header>
+
+    <!-- 타이머 화면 -->
+    <section class="view active" id="view-timer">
+      <div class="purpose-bar">
+        <label for="purpose-select">목적</label>
+        <select id="purpose-select"></select>
+      </div>
+
+      <div class="mode-label" id="mode-label">집중</div>
+
+      <div class="timer-ring">
+        <svg viewBox="0 0 240 240" class="ring-svg">
+          <circle class="ring-bg" cx="120" cy="120" r="110" />
+          <circle class="ring-progress" id="ring-progress" cx="120" cy="120" r="110" />
+        </svg>
+        <div class="time-display" id="time-display">25:00</div>
+      </div>
+
+      <div class="controls">
+        <button class="btn btn-primary" id="start-pause-btn">시작</button>
+        <button class="btn btn-ghost" id="reset-btn">리셋</button>
+        <button class="btn btn-ghost" id="skip-btn">건너뛰기</button>
+      </div>
+
+      <p class="round-info" id="round-info">완료한 뽀모도로: 0</p>
+    </section>
+
+    <!-- 통계 화면 -->
+    <section class="view" id="view-stats">
+      <div class="stats-summary" id="stats-summary"></div>
+      <h2 class="stats-title">목적별 통계</h2>
+      <div class="stats-list" id="stats-list"></div>
+      <button class="btn btn-ghost btn-danger" id="reset-stats-btn">통계 초기화</button>
+    </section>
+
+    <!-- 설정 화면 -->
+    <section class="view" id="view-settings">
+      <div class="settings-group">
+        <h2>시간 설정 (분)</h2>
+        <div class="field">
+          <label for="work-min">집중 시간</label>
+          <input type="number" id="work-min" min="1" max="180" />
+        </div>
+        <div class="field">
+          <label for="break-min">짧은 휴식</label>
+          <input type="number" id="break-min" min="1" max="60" />
+        </div>
+        <div class="field">
+          <label for="long-break-min">긴 휴식</label>
+          <input type="number" id="long-break-min" min="1" max="120" />
+        </div>
+        <div class="field">
+          <label for="long-break-interval">긴 휴식 간격 (뽀모도로 수)</label>
+          <input type="number" id="long-break-interval" min="2" max="12" />
+        </div>
+        <div class="field field-check">
+          <label for="auto-start">다음 단계 자동 시작</label>
+          <input type="checkbox" id="auto-start" />
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <h2>사용 목적</h2>
+        <div class="add-purpose">
+          <input type="text" id="new-purpose" placeholder="예: 공부, 코딩, 독서" maxlength="20" />
+          <button class="btn btn-primary" id="add-purpose-btn">추가</button>
+        </div>
+        <ul class="purpose-list" id="purpose-list"></ul>
+      </div>
+
+      <button class="btn btn-primary btn-block" id="save-settings-btn">설정 저장</button>
+      <p class="save-hint" id="save-hint"></p>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
